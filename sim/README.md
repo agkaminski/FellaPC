@@ -89,6 +89,7 @@ default still uses it, until the option is given or the directory is removed.
 
 simak65 executes whole instructions, but with a bus access in every cycle, so other chips
 still see the right timing. Undocumented instructions are NOPs.
+After power-up the D flag is set on purpose, to expose programs without `CLD`.
 
 qe6502 is an unmodified copy of commit 7af43ce. It has no WAI and STP, so
 `src/cpu_qe6502.c` adds them.

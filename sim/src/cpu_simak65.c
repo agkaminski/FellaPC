@@ -14,38 +14,19 @@
 
 struct cpu {
 	struct simak65_cpu core;
-	bool reset; /* do the reset sequence in the next step */
+	/* Both sequences access the bus, so they're done in the next step */
+	enum { cpu_running, cpu_resetting, cpu_poweringUp } state;
 };
-
-static uint8_t cpu_noRead(void *ctx, uint16_t addr)
-{
-	(void)ctx;
-	(void)addr;
-	return 0xff;
-}
-
-static void cpu_noWrite(void *ctx, uint16_t addr, uint8_t data)
-{
-	(void)ctx;
-	(void)addr;
-	(void)data;
-}
 
 struct cpu *cpu_create(const struct cpu_bus *bus)
 {
 	struct cpu *cpu = calloc(1, sizeof(*cpu));
 
 	if (cpu != NULL) {
-		/* simak65_init() does the reset sequence at once. The machine isn't ready
-		 * for bus accesses yet, so keep them away from it. */
-		cpu->core.bus.read = cpu_noRead;
-		cpu->core.bus.write = cpu_noWrite;
-		simak65_init(&cpu->core);
-
 		cpu->core.bus.ctx = bus->ctx;
 		cpu->core.bus.read = bus->read;
 		cpu->core.bus.write = bus->write;
-		cpu_reset(cpu);
+		cpu->state = cpu_poweringUp;
 	}
 
 	return cpu;
@@ -58,20 +39,30 @@ void cpu_destroy(struct cpu *cpu)
 
 void cpu_reset(struct cpu *cpu)
 {
-	cpu->reset = true;
+	/* Powering up includes a reset */
+	if (cpu->state == cpu_running) {
+		cpu->state = cpu_resetting;
+	}
 }
 
 unsigned cpu_step(struct cpu *cpu)
 {
 	unsigned long start = cpu->core.cycles;
 
-	if (cpu->reset) {
-		cpu->reset = false;
-		simak65_rst(&cpu->core);
+	switch (cpu->state) {
+		case cpu_poweringUp:
+			/* Clears the cycle counter */
+			start = 0;
+			simak65_init(&cpu->core);
+			break;
+		case cpu_resetting:
+			simak65_rst(&cpu->core);
+			break;
+		case cpu_running:
+			simak65_step(&cpu->core);
+			break;
 	}
-	else {
-		simak65_step(&cpu->core);
-	}
+	cpu->state = cpu_running;
 
 	return (unsigned)(cpu->core.cycles - start);
 }
@@ -88,7 +79,7 @@ void cpu_setNmi(struct cpu *cpu, bool asserted)
 
 bool cpu_atInstruction(const struct cpu *cpu)
 {
-	return !cpu->reset;
+	return cpu->state == cpu_running;
 }
 
 void cpu_getRegs(const struct cpu *cpu, struct cpu_regs *regs)
@@ -104,7 +95,9 @@ void cpu_getRegs(const struct cpu *cpu, struct cpu_regs *regs)
 
 void cpu_jump(struct cpu *cpu, uint16_t pc)
 {
-	cpu->reset = false;
+	if (cpu->state != cpu_running) {
+		cpu_step(cpu);
+	}
 	cpu->core.reg.pc = pc;
 	cpu->core.reg.sp = 0xff;
 }
