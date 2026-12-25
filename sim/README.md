@@ -1,6 +1,6 @@
 # FellaPC simulator
 
-Simulates the whole computer, cycle by cycle: 65C02 at 1.8432 MHz, RAM, ROM, VGA
+Simulates the whole computer, cycle by cycle: NMOS 6502 at 1.8432 MHz, RAM, ROM, VGA
 card with the 80x60 text mode, keyboard matrix, VIA, I2C EEPROM and both 6551 serial
 ports. It knows nothing about the firmware, so it runs any ROM image.
 
@@ -10,6 +10,10 @@ Linux or macOS (serial ports use POSIX), CMake 3.16+ and a C11 compiler:
 
     cmake -S sim -B sim/build
     cmake --build sim/build -j
+
+The CPU core, [simak65](https://github.com/agkaminski/simak65), is a git submodule. CMake
+downloads it if it's missing, but never updates it later. After pulling a change of its
+version run `git submodule update sim/third_party/simak65`.
 
 SDL3 is taken from the system. If it's not there, SDL 3.4.22 is downloaded and built.
 On Debian or Ubuntu this needs the headers of the window system first:
@@ -73,7 +77,23 @@ for the real time. With `--type`, `--text` and `--screenshot` it can test the fi
 
     fellasim --headless --speed 0 --seconds 5 --type 'PRINT 2+2\n' --text firmware.bin
 
-## Another CPU core
+## CPU cores
+
+| `-DFELLASIM_CPU=` | CPU        | Core                                                     |
+|-------------------|------------|----------------------------------------------------------|
+| `simak65`         | NMOS 6502  | [simak65](https://github.com/agkaminski/simak65), default |
+| `qe6502`          | WDC 65C02  | [qe6502](https://github.com/nnqe/qe6502)                 |
+
+CMake remembers the choice in the build directory. One configured when qe6502 was the
+default still uses it, until the option is given or the directory is removed.
+
+simak65 executes whole instructions, but with a bus access in every cycle, so other chips
+still see the right timing. Undocumented instructions are NOPs.
+
+qe6502 is an unmodified copy of commit 7af43ce. It has no WAI and STP, so
+`src/cpu_qe6502.c` adds them.
+
+### Adding another one
 
 `src/cpu.h` is all that the simulator knows about the CPU. To use another core, write
 `src/cpu_<name>.c` with the functions declared there, add the sources of the core to the
@@ -83,16 +103,12 @@ The core gets two functions, to read and to write the bus. Each call is one cloc
 A core that executes whole instructions at once fits too: `cpu_step()` returns the number
 of cycles, and the missing ones are added after the instruction.
 
-The default core is [qe6502](https://github.com/nnqe/qe6502) (MIT license), an unmodified
-copy of commit 7af43ce is in `third_party`. It has no WAI and STP, so `src/cpu_qe6502.c`
-adds them.
-
 ## Tests
 
     ctest --test-dir sim/build --output-on-failure
 
 With `-DFELLASIM_DORMANN_DIR=<dir>` also the CPU tests of Klaus Dormann are run, see
-`tests/CMakeLists.txt` for names of the images.
+`tests/CMakeLists.txt` for names of the images. Tests of the 65C02 instructions are run only with qe6502.
 
 ## Differences from the hardware
 
@@ -105,6 +121,6 @@ With `-DFELLASIM_DORMANN_DIR=<dir>` also the CPU tests of Klaus Dormann are run,
 ## License
 
 The simulator, everything in this directory, is available under the [MIT license](LICENSE),
-unlike the rest of the repository, which is CC0. The qe6502 core in `third_party/qe6502`
-is also under MIT, but with the copyright notice of its author. Keep both notices when
-distributing the simulator, also as a binary.
+unlike the rest of the repository, which is CC0. CPU cores in `third_party` have
+their own licenses: BSD (simak65) and MIT (qe6502). Keep the notices of the simulator and
+of the core it was built with when distributing it, also as a binary.

@@ -8,12 +8,40 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 option(FELLASIM_GUI "Build the SDL3 window" ON)
-set(FELLASIM_CPU "qe6502" CACHE STRING "CPU core: src/cpu_<name>.c is used")
+set(FELLASIM_CPU "simak65" CACHE STRING "CPU core: src/cpu_<name>.c is used")
+message(STATUS "CPU core: ${FELLASIM_CPU}")
 
 # CPU core. A new one needs only src/cpu_<name>.c and, if it's a library, a
 # branch that adds its sources here.
 add_library(cpu STATIC src/cpu_${FELLASIM_CPU}.c)
-if(FELLASIM_CPU STREQUAL "qe6502")
+if(FELLASIM_CPU STREQUAL "simak65")
+	set(SIMAK65_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/simak65)
+	# Only if it's missing, not to undo local changes in the submodule
+	if(NOT EXISTS ${SIMAK65_DIR}/include/simak65.h)
+		message(STATUS "Downloading the simak65 submodule")
+		find_package(Git REQUIRED)
+		execute_process(
+			COMMAND ${GIT_EXECUTABLE} submodule update --init -- ${SIMAK65_DIR}
+			WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+			RESULT_VARIABLE SIMAK65_RESULT
+		)
+		if(NOT SIMAK65_RESULT EQUAL 0 OR NOT EXISTS ${SIMAK65_DIR}/include/simak65.h)
+			message(FATAL_ERROR "Can't download the simak65 submodule. Get it with "
+				"'git submodule update --init sim/third_party/simak65' or use another "
+				"core with -DFELLASIM_CPU=qe6502")
+		endif()
+	endif()
+	target_sources(cpu PRIVATE
+		${SIMAK65_DIR}/src/addrmode.c
+		${SIMAK65_DIR}/src/alu.c
+		${SIMAK65_DIR}/src/decoder.c
+		${SIMAK65_DIR}/src/exec.c
+		${SIMAK65_DIR}/src/simak65.c
+	)
+	target_include_directories(cpu PRIVATE ${SIMAK65_DIR}/include)
+	# Fatal errors only, warnings about the simulated program would flood the terminal
+	target_compile_definitions(cpu PRIVATE LOG_LEVEL=1)
+elseif(FELLASIM_CPU STREQUAL "qe6502")
 	target_sources(cpu PRIVATE third_party/qe6502/src/qe6502.c)
 	target_include_directories(cpu PRIVATE third_party/qe6502/include)
 	target_compile_definitions(cpu PRIVATE QE6502_NO_ABI)
