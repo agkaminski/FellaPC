@@ -4,3 +4,6 @@
 [submodule "firmware/ualloc"]
 	path = firmware/ualloc
 	url = https://github.com/agkaminski/ualloc
+[submodule "sim/third_party/simak65"]
+	path = sim/third_party/simak65
+	url = https://github.com/agkaminski/simak65
