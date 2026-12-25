@@ -101,3 +101,10 @@ With `-DFELLASIM_DORMANN_DIR=<dir>` also the CPU tests of Klaus Dormann are run,
 - Lines DCD, DSR and CTS of the serial ports are always active.
 - Serial chips are plain 6551, without bugs of the W65C51N.
 - RAM is cleared at the start, on the hardware its contents are random.
+
+## License
+
+The simulator, everything in this directory, is available under the [MIT license](LICENSE),
+unlike the rest of the repository, which is CC0. The qe6502 core in `third_party/qe6502`
+is also under MIT, but with the copyright notice of its author. Keep both notices when
+distributing the simulator, also as a binary.
