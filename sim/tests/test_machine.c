@@ -48,7 +48,7 @@ static void test_memoryMap(void)
 		0x85, 0x13,             /* STA $13 */
 		0xad, 0x00, 0xa0,       /* LDA $a000 */
 		0x85, 0x14,             /* STA $14 */
-		0xdb);                  /* STP */
+		0x4c, 0x33, 0x80);      /* JMP $8033 - stays here */
 	start();
 	keyboard_key(&m.keyboard, 0x14, true); /* Q */
 	machine_run(&m, 1000);
@@ -67,32 +67,24 @@ static void test_memoryMap(void)
 
 static void test_cpu(void)
 {
-	/* What differs 65C02 from the NMOS 6502 and flags of PLA */
+	/* Flags of PLA and wrapping of a zero page pointer */
 	memset(rom, 0xea, sizeof(rom));
 	CODE(0x8000,
 		0xa2, 0xff, 0x9a,       /* LDX #$ff, TXS */
-		0xa9, 0x55, 0x85, 0x20, /* LDA #$55, STA $20 */
-		0x64, 0x20,             /* STZ $20 */
 		0xa9, 0x33, 0x48,       /* LDA #$33, PHA */
 		0xa0, 0x00,             /* LDY #0 - sets Z */
 		0x68,                   /* PLA - clears Z */
-		0xd0, 0x01,             /* BNE +1 */
-		0xdb,                   /* STP */
+		0xf0, 0xfe,             /* BEQ - stays here */
 		0x85, 0x21,             /* STA $21 */
 		0xa9, 0x34, 0x85, 0xff, /* LDA #$34, STA $ff */
 		0xa9, 0x02, 0x85, 0x00, /* LDA #$02, STA $00 */
 		0xa9, 0x77, 0x91, 0xff, /* LDA #$77, STA ($ff),Y - pointer wraps to $00 */
-		0x80, 0x01, 0xdb,       /* BRA +1, STP */
-		0xda, 0x7a, 0x84, 0x22, /* PHX, PLY, STY $22 */
-		0xdb);
+		0x4c, 0x19, 0x80);      /* JMP $8019 - stays here */
 	start();
-	m.ram[0x20] = 0xaa;
 	machine_run(&m, 1000);
 
-	CHECK_EQ(m.ram[0x20], 0);
 	CHECK_EQ(m.ram[0x21], 0x33);
 	CHECK_EQ(m.ram[0x0234], 0x77);
-	CHECK_EQ(m.ram[0x22], 0xff);
 	machine_destroy(&m);
 }
 
@@ -110,8 +102,7 @@ static void test_interrupts(void)
 		0xa9, 0x47,             /* LDA #$47 */
 		0x8d, 0x05, 0x70,       /* STA $7005 - $47fe + 2 = 18432 cycles, 10 ms */
 		0x58,                   /* CLI */
-		0xcb,                   /* WAI */
-		0x80, 0xfd);            /* BRA -3 */
+		0x4c, 0x18, 0x80);      /* JMP $8018 - stays here */
 	start();
 	machine_run(&m, MACHINE_HZ + 1000);
 
@@ -127,49 +118,34 @@ static void test_interrupts(void)
 	machine_destroy(&m);
 }
 
-static void test_wai(void)
+static void test_maskedIrq(void)
 {
-	/* Handlers count, and WAI has to wait for each of them */
+	/* IRQ waits until CLI, NMI doesn't */
 	memset(rom, 0xea, sizeof(rom));
 	CODE(0x8000,
 		0xa2, 0xff, 0x9a,       /* LDX #$ff, TXS */
-		0xcb,                   /* WAI - for NMI */
-		0xa5, 0xf0, 0x85, 0x20, /* LDA $f0, STA $20 - handler was the first */
-		0xcb,                   /* WAI - vertical blank still lasts, needs an edge */
-		0xe6, 0x21,             /* INC $21 */
 		0xa9, 0xc0,             /* LDA #$c0 */
-		0x8d, 0x0e, 0x70,       /* STA $700e */
-		0x9c, 0x04, 0x70,       /* STZ $7004 */
+		0x8d, 0x0e, 0x70,       /* STA $700e - enable T1 interrupt */
 		0xa9, 0x01,             /* LDA #$01 */
-		0x8d, 0x05, 0x70,       /* STA $7005 - T1 = 256 cycles */
-		0x78,                   /* SEI */
-		0xcb,                   /* WAI - masked IRQ, continues without the handler */
-		0xe6, 0x22,             /* INC $22 */
-		0xdb,                   /* STP */
-		0xe6, 0x23);            /* INC $23 */
+		0x8d, 0x05, 0x70,       /* STA $7005 - one shot, about 256 cycles */
+		0xa5, 0xf0,             /* LDA $f0 */
+		0xf0, 0xfc,             /* BEQ -4 - wait for NMI */
+		0xa5, 0xf1, 0x85, 0x20, /* LDA $f1, STA $20 */
+		0x58,                   /* CLI */
+		0xea,                   /* NOP */
+		0xa5, 0xf1, 0x85, 0x21, /* LDA $f1, STA $21 */
+		0x4c, 0x1b, 0x80);      /* JMP $801b - stays here */
 	start();
-	machine_run(&m, 28000);
-	CHECK_EQ(m.ram[0x20], 0);
-	CHECK_EQ(m.ram[0xf0], 0);
-	machine_run(&m, 1000);
-	CHECK_EQ(m.ram[0xf0], 1);
-	CHECK_EQ(m.ram[0x20], 1);
-	CHECK_EQ(m.ram[0x21], 0);
-	machine_run(&m, 29500);
-	CHECK_EQ(m.ram[0x21], 0);
-	machine_run(&m, 1200);
-	CHECK_EQ(m.ram[0xf0], 2);
-	CHECK_EQ(m.ram[0x21], 1);
+	m.ram[0x20] = 0xaa;
+	machine_run(&m, 20000);
+	CHECK_EQ(via_irq(&m.via), 1);
 	CHECK_EQ(m.ram[0xf1], 0);
-	CHECK_EQ(m.ram[0x22], 1);
+	machine_run(&m, 10000);
 
-	/* Only reset ends STP */
-	machine_run(&m, 100000);
-	CHECK_EQ(m.ram[0xf0], 2);
-	CHECK_EQ(m.ram[0x23], 0);
-	machine_reset(&m);
-	machine_run(&m, 32000);
-	CHECK_EQ(m.ram[0xf0], 3);
+	CHECK_EQ(m.ram[0xf0], 1);
+	CHECK_EQ(m.ram[0x20], 0);
+	CHECK_EQ(m.ram[0x21], 1);
+	CHECK_EQ(m.ram[0xf1], 1);
 	machine_destroy(&m);
 }
 
@@ -196,7 +172,7 @@ static void test_serial(void)
 		0xad, 0x00, 0x78,       /* LDA $7800 */
 		0x49, 0x20,             /* EOR #$20 */
 		0x8d, 0x00, 0x78,       /* STA $7800 */
-		0x80, 0xe0);            /* BRA loop */
+		0x4c, 0x10, 0x80);      /* JMP loop */
 	start();
 	m.usbLine.fdOut = 1;
 	m.rs232Line.fdOut = 1;
@@ -225,8 +201,7 @@ static void test_debugger(void)
 		0xa2, 0xfe, 0x9a,       /* LDX #$fe, TXS */
 		0xa9, 0x80,             /* LDA #$80 */
 		0x8d, 0x34, 0x12,       /* STA $1234 */
-		0xa0, 0x05,             /* LDY #5 */
-		0xdb);                  /* STP */
+		0xa0, 0x05);            /* LDY #5 */
 	start();
 	debugger_init(&d);
 	debugger_pause(&d, &m);
@@ -244,10 +219,10 @@ static void test_debugger(void)
 	CHECK_EQ(regs.flags & 0x82, 0x80);
 	CHECK_EQ(m.ram[0x1234], 0);
 
-	/* Pause in the middle of STA finishes it */
+	/* Pause in the middle of STA finishes it. Some cores do it already in run. */
 	machine_run(&m, 1);
-	CHECK_EQ(cpu_atInstruction(m.cpu), 0);
 	debugger_pause(&d, &m);
+	CHECK_EQ(cpu_atInstruction(m.cpu), 1);
 	cpu_getRegs(m.cpu, &regs);
 	CHECK_EQ(regs.pc, 0x8008);
 	CHECK_EQ(m.ram[0x1234], 0x80);
@@ -280,11 +255,10 @@ static void test_debugger(void)
 	debugger_render(&d, &m, text);
 	CHECK_EQ(memcmp(&m, &before, sizeof(m)), 0);
 
-	/* STP */
 	debugger_command(&d, &m, debugger_step);
 	CHECK_EQ(d.waiting, 0);
-	debugger_command(&d, &m, debugger_step);
-	CHECK_EQ(d.waiting, 1);
+	cpu_getRegs(m.cpu, &regs);
+	CHECK_EQ(regs.y, 5);
 	machine_destroy(&m);
 }
 
@@ -293,7 +267,7 @@ int main(void)
 	test_memoryMap();
 	test_cpu();
 	test_interrupts();
-	test_wai();
+	test_maskedIrq();
 	test_serial();
 	test_debugger();
 
