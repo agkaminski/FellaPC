@@ -113,6 +113,9 @@ With `-DFELLASIM_DORMANN_DIR=<dir>` also the CPU tests of Klaus Dormann are run,
 
 ## Differences from the hardware
 
+The simulated board is rev D. Earlier revisions differ in one thing: reading VRA or VSCRL
+(0x6400, 0x6800) also changes them.
+
 - Access to the video memory while the picture is drawn doesn't disturb the picture.
 - Nothing on the bus reads as 0xFF, because of the pull-ups.
 - Lines DCD, DSR and CTS of the serial ports are always active.
