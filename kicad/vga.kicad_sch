@@ -7026,6 +7026,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Can use 470R if\n390R not available"
+		(exclude_from_sim no)
+		(at 334.518 136.144 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "96e546c6-f0ba-4134-aab5-8b98b870e784")
+	)
 	(junction
 		(at 227.33 201.93)
 		(diameter 0)
@@ -17489,7 +17500,7 @@
 				)
 			)
 		)
-		(property "Value" "470R"
+		(property "Value" "390R"
 			(at 345.44 135.89 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20970,7 +20981,7 @@
 				)
 			)
 		)
-		(property "Value" "470R"
+		(property "Value" "390R"
 			(at 340.36 135.89 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21795,7 +21806,7 @@
 				)
 			)
 		)
-		(property "Value" "470R"
+		(property "Value" "390R"
 			(at 350.52 135.89 90)
 			(show_name no)
 			(do_not_autoplace no)
