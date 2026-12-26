@@ -38,17 +38,18 @@ static void test_memoryMap(void)
 		0x85, 0x10,             /* STA $10 */
 		0xad, 0x00, 0x7c,       /* LDA $7c00 - nothing there */
 		0x85, 0x11,             /* STA $11 */
-		0xad, 0x00, 0x64,       /* LDA $6400 - latches the idle bus in VRA */
+		0xad, 0x00, 0x64,       /* LDA $6400 - write only, VRA doesn't change */
 		0x85, 0x12,             /* STA $12 */
 		0xa9, 0x33,             /* LDA #$33 */
 		0x8d, 0x00, 0x60,       /* STA $6000 */
 		0xa9, 0x87,             /* LDA #$87 */
 		0x8d, 0x00, 0x68,       /* STA $6800 */
+		0xad, 0x00, 0x68,       /* LDA $6800 - write only, VSCRL doesn't change */
 		0xad, 0x31, 0x6c,       /* LDA $6c31 - keyboard mirror, column 1 */
 		0x85, 0x13,             /* STA $13 */
 		0xad, 0x00, 0xa0,       /* LDA $a000 */
 		0x85, 0x14,             /* STA $14 */
-		0x4c, 0x33, 0x80);      /* JMP $8033 - stays here */
+		0x4c, 0x36, 0x80);      /* JMP $8036 - stays here */
 	start();
 	keyboard_key(&m.keyboard, 0x14, true); /* Q */
 	machine_run(&m, 1000);
@@ -58,7 +59,7 @@ static void test_memoryMap(void)
 	CHECK_EQ(m.vga.ram[5][2], 0xc5);
 	CHECK_EQ(m.ram[0x11], 0xff);
 	CHECK_EQ(m.ram[0x12], 0xff);
-	CHECK_EQ(m.vga.ram[63][0], 0x33);
+	CHECK_EQ(m.vga.ram[5][0], 0x33);
 	CHECK_EQ(m.vga.scroll, 7);
 	CHECK_EQ(m.ram[0x13], 0xfd);
 	CHECK_EQ(m.ram[0x14], 0xea);

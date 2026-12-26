@@ -5,8 +5,7 @@
 #include "font.h"
 #include "machine.h"
 
-/* The data bus has pull-up resistors, so this is what is read (and latched by
- * write only registers) if nothing drives it */
+/* The data bus has pull-up resistors, so this is what is read if nothing drives it */
 #define BUS_IDLE 0xff
 
 static void machine_updateVia(struct machine *m)
@@ -47,13 +46,6 @@ static uint8_t machine_readIo(struct machine *m, uint16_t addr)
 	switch ((addr >> 10) & 7) {
 		case 0:
 			data = m->vga.ram[m->vga.row][addr & 0x7f];
-			break;
-		case 1:
-			/* These latches ignore R/W, reading stores what is on the bus */
-			m->vga.row = BUS_IDLE & 0x3f;
-			break;
-		case 2:
-			m->vga.scroll = BUS_IDLE & 0x3f;
 			break;
 		case 3:
 			data = keyboard_read(&m->keyboard, addr & 0xf);
