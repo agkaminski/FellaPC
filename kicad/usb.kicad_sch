@@ -1685,6 +1685,10 @@
 		(color 0 0 0 0)
 		(uuid "eca9bf1c-e178-472d-bcc4-94bcddf1c00d")
 	)
+	(no_connect
+		(at 121.92 63.5)
+		(uuid "ecb38b6a-2f99-41da-bf22-b5640ed9feae")
+	)
 	(wire
 		(pts
 			(xy 82.55 60.96) (xy 83.82 60.96)
@@ -2198,7 +2202,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1K5"
+		(property "Value" "5K1"
 			(at 79.248 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2536,7 +2540,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1K5"
+		(property "Value" "5K1"
 			(at 91.44 73.6599 0)
 			(show_name no)
 			(do_not_autoplace no)
