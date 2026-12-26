@@ -15,9 +15,13 @@ Features:
 - edge connector expansion port,
 - powered via USB-C port.
 
-<img src="img/computer1.jpg">
-<img src="img/computer2.jpg">
-<img src="img/internals.jpg">
+<table>
+  <tr>
+    <td width="36%"><img src="img/computer1.jpg" alt="FellaPC, front view"></td>
+    <td width="25%"><img src="img/computer2.jpg" alt="FellaPC, rear view with the connectors"></td>
+    <td width="39%"><img src="img/internals.jpg" alt="Main board of an earlier revision"></td>
+  </tr>
+</table>
 
 ## Repository
 
@@ -365,11 +369,34 @@ slow and the DRAM refresh takes too long to perform any operation during VBLANK.
 
 ## PCB
 
-The current revision of the main board is D. It differs from rev C, shown below, in the
-footprint of the user port connector (DB25). Both the main board and the keyboard are 2-layer
+The current revision of the main board is D. Both the main board and the keyboard are 2-layer
 designs. Production files are in [kicad/production](kicad/production).
 
-<img src="img/top.png">
+Main board revision D, rendered from the production gerbers:
+
+<img src="img/top.png" alt="Main board, top side">
+
+<img src="img/bottom.png" alt="Main board, bottom side">
+
+### Changes in revision D
+
+Revision D is software compatible with rev C. The differences are:
+
+- USB-C: correct CC resistors (5.1 kΩ), so the computer can also be powered with a C-to-C cable,
+- USB UART: CTS is tied low, on rev C it was left floating and could block the transmitter,
+- RS-232: works with a 3-wire cable (CTS has a pull-up), separate capacitors for both MAX232
+  charge pump outputs,
+- VGA: row address and scroll registers are changed only by writes, no bus conflict between
+  the CPU and the video memory, slightly higher video signal level,
+- keyboard: writing to its address no longer causes a bus conflict,
+- read strobe is no longer gated with the clock, which gives an NMOS 6502 enough data hold time
+  when reading the memory,
+- simplified ROM address decoder (one chip less), A15 and R/W have pull-ups,
+- 74HCT parts where a TTL-level output drives the logic; the font ROM should be a CMOS part
+  (27C64),
+- more reliable power-on reset; the reset button is gone, the J7 header remains,
+- smaller bulk capacitance on the USB power input,
+- different footprint of the user port connector (DB25).
 
 ## Case
 
