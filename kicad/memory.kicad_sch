@@ -1669,6 +1669,18 @@
 		(color 0 0 0 0)
 		(uuid "fcb0ab5c-921e-4a7a-a251-9e28139c303a")
 	)
+	(no_connect
+		(at 132.08 106.68)
+		(uuid "7825d222-3de8-4567-9467-e49e806b0b07")
+	)
+	(no_connect
+		(at 218.44 106.68)
+		(uuid "c1d954b1-9fdc-49aa-8739-74ed59c1a752")
+	)
+	(no_connect
+		(at 175.26 106.68)
+		(uuid "c5cec215-3609-4cb7-9b2a-ef4261d54bf0")
+	)
 	(bus_entry
 		(at 123.19 78.74)
 		(size 2.54 2.54)

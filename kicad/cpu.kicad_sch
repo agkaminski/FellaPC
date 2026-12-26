@@ -4312,6 +4312,10 @@
 		(uuid "1a6e0488-45e4-4f15-9fb1-ad63e3cf97cc")
 	)
 	(no_connect
+		(at 50.8 96.52)
+		(uuid "1abc4753-e579-4875-b54e-bb4f4251f4fd")
+	)
+	(no_connect
 		(at 81.28 127)
 		(uuid "345f91ec-a2fc-4796-af43-5d62ee905313")
 	)
@@ -4330,10 +4334,6 @@
 	(no_connect
 		(at 81.28 96.52)
 		(uuid "f5c59124-a372-4b5f-beca-8c064ae46dc4")
-	)
-	(no_connect
-		(at 50.8 96.52)
-		(uuid "f8f0c974-4b5e-426d-a01f-0b81ff8f1c5e")
 	)
 	(no_connect
 		(at 143.51 53.34)

@@ -846,181 +846,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Switch:SW_Omron_B3FS"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "SW"
-				(at 1.27 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "SW_Omron_B3FS"
-				(at 0 -1.524 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3fs.pdf"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Omron B3FS 6x6mm single pole normally-open tactile switch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "switch normally-open pushbutton push-button"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SW*Omron*B3FS*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SW_Omron_B3FS_0_1"
-				(circle
-					(center -2.032 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 1.27) (xy 0 3.048)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.032 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 1.27) (xy -2.54 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Timer:NE555P"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -1546,6 +1371,12 @@
 		(uuid "143a90dc-b283-46c8-bcd7-054e5d8f4443")
 	)
 	(junction
+		(at 43.18 57.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "21cb446b-f1be-49c6-8c2f-614938b7529c")
+	)
+	(junction
 		(at 66.04 24.13)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1570,12 +1401,6 @@
 		(uuid "4400640d-33e5-4f73-90aa-99008b2c9e3a")
 	)
 	(junction
-		(at 43.18 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6bc2ed55-f5a1-41c1-a7b1-4ae78a1fac5b")
-	)
-	(junction
 		(at 118.11 34.29)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1594,16 +1419,10 @@
 		(uuid "89342b44-7dee-4e88-8842-2eb5bb836213")
 	)
 	(junction
-		(at 43.18 57.15)
+		(at 43.18 40.64)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c00040a6-f088-4ac2-81ca-454bbc2bcd28")
-	)
-	(junction
-		(at 27.94 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e47647be-e3a5-4eb1-9382-346404c3e249")
+		(uuid "96b219b5-dca8-4a40-ace3-80863b463283")
 	)
 	(junction
 		(at 95.25 45.72)
@@ -1686,16 +1505,6 @@
 			(type default)
 		)
 		(uuid "3832d4bd-8076-4070-937a-7716098265a1")
-	)
-	(wire
-		(pts
-			(xy 29.21 40.64) (xy 27.94 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3c1f0108-290c-48f3-84a3-b0850f5330aa")
 	)
 	(wire
 		(pts
@@ -1839,6 +1648,16 @@
 	)
 	(wire
 		(pts
+			(xy 36.83 40.64) (xy 43.18 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73198496-ec1c-41c6-9ad0-d443737fb14a")
+	)
+	(wire
+		(pts
 			(xy 118.11 73.66) (xy 118.11 74.93)
 		)
 		(stroke
@@ -1889,16 +1708,6 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 29.21) (xy 43.18 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "84604b81-4b07-4103-bfcd-1e02acc1872a")
-	)
-	(wire
-		(pts
 			(xy 67.31 40.64) (xy 66.04 40.64)
 		)
 		(stroke
@@ -1906,16 +1715,6 @@
 			(type default)
 		)
 		(uuid "89d74c81-04a2-40cf-a274-a2c72e98f64a")
-	)
-	(wire
-		(pts
-			(xy 33.02 29.21) (xy 27.94 29.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "90ea3b36-5064-4af7-8a86-f8aadda2b242")
 	)
 	(wire
 		(pts
@@ -1929,13 +1728,13 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 29.21) (xy 27.94 40.64)
+			(xy 38.1 43.18) (xy 36.83 43.18)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "982f59f9-d75a-4257-b006-3090f233c234")
+		(uuid "98309ad1-f104-492e-9e9f-f932e4bce29b")
 	)
 	(wire
 		(pts
@@ -2009,16 +1808,6 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 57.15) (xy 43.18 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b8ee6a03-e180-4fd1-aae0-ccbdaa1d3cef")
-	)
-	(wire
-		(pts
 			(xy 92.71 50.8) (xy 95.25 50.8)
 		)
 		(stroke
@@ -2039,6 +1828,16 @@
 	)
 	(wire
 		(pts
+			(xy 43.18 57.15) (xy 38.1 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3852895-b17b-4da1-9798-071236849d8a")
+	)
+	(wire
+		(pts
 			(xy 118.11 34.29) (xy 124.46 34.29)
 		)
 		(stroke
@@ -2046,16 +1845,6 @@
 			(type default)
 		)
 		(uuid "c50650a9-1874-42e1-a475-7572889cda31")
-	)
-	(wire
-		(pts
-			(xy 35.56 29.21) (xy 43.18 29.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc7a044f-f251-4fb6-9820-a1c1f65f789b")
 	)
 	(wire
 		(pts
@@ -2099,16 +1888,6 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 40.64) (xy 43.18 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "de2986e0-e6aa-48d4-b822-6f5207811815")
-	)
-	(wire
-		(pts
 			(xy 66.04 24.13) (xy 66.04 30.48)
 		)
 		(stroke
@@ -2119,6 +1898,16 @@
 	)
 	(wire
 		(pts
+			(xy 38.1 57.15) (xy 38.1 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e98d6cf1-022f-43f8-bb5f-d0f2455f5f8a")
+	)
+	(wire
+		(pts
 			(xy 80.01 57.15) (xy 54.61 57.15)
 		)
 		(stroke
@@ -2126,16 +1915,6 @@
 			(type default)
 		)
 		(uuid "eaba1196-904f-43cd-a844-a52796a539f9")
-	)
-	(wire
-		(pts
-			(xy 27.94 40.64) (xy 27.94 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eacaa8d5-24d6-4670-af91-9789cc3b9c3e")
 	)
 	(wire
 		(pts
@@ -2797,7 +2576,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10K"
+		(property "Value" "220K"
 			(at 68.58 35.5599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2936,7 +2715,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 33.02 24.13 90)
+		(at 31.75 43.18 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2947,29 +2726,27 @@
 		(fields_autoplaced yes)
 		(uuid "54575c2e-b200-4367-87b3-c830a90bda4a")
 		(property "Reference" "J7"
-			(at 38.1 22.8599 90)
+			(at 31.75 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
-		(property "Value" "Conn_01x02"
-			(at 38.1 25.3999 90)
+		(property "Value" "Reset"
+			(at 31.75 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 33.02 24.13 0)
+			(at 31.75 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2980,7 +2757,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 33.02 24.13 0)
+			(at 31.75 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2991,7 +2768,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 33.02 24.13 0)
+			(at 31.75 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4322,86 +4099,6 @@
 			(project "fella"
 				(path "/0e49b66d-39aa-4a48-b9a1-8037366b6d94/4b0daece-bd7e-414d-bdd3-87aa553d3255"
 					(reference "X2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Switch:SW_Omron_B3FS")
-		(at 34.29 40.64 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ffcecabd-2303-4a84-ba21-f8b16d0c625b")
-		(property "Reference" "SW2"
-			(at 34.29 33.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Reset"
-			(at 34.29 35.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Button_Switch_THT:SW_TH_Tactile_Omron_B3F-10xx"
-			(at 34.29 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3fs.pdf"
-			(at 34.29 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Omron B3FS 6x6mm single pole normally-open tactile switch"
-			(at 34.29 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "3fe17010-888e-4d2a-8d04-ae03c26d1b05")
-		)
-		(pin "1"
-			(uuid "d382d315-1c78-48b3-8053-06d14a5a96bb")
-		)
-		(instances
-			(project "fella"
-				(path "/0e49b66d-39aa-4a48-b9a1-8037366b6d94/4b0daece-bd7e-414d-bdd3-87aa553d3255"
-					(reference "SW2")
 					(unit 1)
 				)
 			)
