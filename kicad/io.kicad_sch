@@ -11034,7 +11034,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 16V"
 			(at 271.78 82.1689 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12451,7 +12451,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 16V"
 			(at 264.16 59.3089 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13156,7 +13156,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f5349f1c-e090-4299-81a7-734d8cd66dc7")
 		(property "Reference" "C5"
 			(at 252.73 54.9909 0)
@@ -13169,8 +13168,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
-			(at 252.73 57.5309 0)
+		(property "Value" "10u 16V"
+			(at 250.698 60.452 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13238,7 +13237,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ffc7ea4e-59c6-4853-b9da-d6fac1974337")
 		(property "Reference" "C7"
 			(at 204.47 54.9909 0)
@@ -13251,8 +13249,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
-			(at 204.47 57.5309 0)
+		(property "Value" "10u 16V"
+			(at 198.628 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
