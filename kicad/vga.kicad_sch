@@ -15723,7 +15723,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74HC574"
+		(property "Value" "74HCT574"
 			(at 261.2741 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20098,7 +20098,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2764"
+		(property "Value" "27C64"
 			(at 295.5641 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21356,7 +21356,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74HC174"
+		(property "Value" "74HCT174"
 			(at 261.2741 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22222,7 +22222,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74HC245"
+		(property "Value" "74HCT245"
 			(at 213.0141 170.18 0)
 			(show_name no)
 			(do_not_autoplace no)

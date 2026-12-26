@@ -7970,7 +7970,7 @@
 				)
 			)
 		)
-		(property "Value" "74HC00"
+		(property "Value" "74HCT00"
 			(at 234.9417 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8398,7 +8398,7 @@
 				)
 			)
 		)
-		(property "Value" "74HC00"
+		(property "Value" "74HCT00"
 			(at 215.8917 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9346,7 +9346,7 @@
 				)
 			)
 		)
-		(property "Value" "74HC00"
+		(property "Value" "74HCT00"
 			(at 236.2117 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9981,7 +9981,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74HC138"
+		(property "Value" "74HCT138"
 			(at 135.5441 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10751,7 +10751,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74HC00"
+		(property "Value" "74HCT00"
 			(at 158.75 160.0199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11163,7 +11163,7 @@
 				)
 			)
 		)
-		(property "Value" "74HC00"
+		(property "Value" "74HCT00"
 			(at 210.8117 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
