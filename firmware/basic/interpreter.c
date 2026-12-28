@@ -312,7 +312,7 @@ static void intr_collapseExp(real *o)
 {
 	size_t fre;
 	struct token *a, *b;
-	uint8_t *ptr;
+	uint8_t *ptr, val;
 
 	intr_shuntingYard();
 
@@ -360,10 +360,12 @@ static void intr_collapseExp(real *o)
 					case token_poke:
 						intr_getBinaryOpArgs(&a, &b);
 						ptr = (void *)real_rtoi(&a->value);
-						*ptr = (uint8_t)real_rtoi(&b->value);
+						val = (uint8_t)real_rtoi(&b->value);
 						list_pop(&rpn_stack, a);
 						ufree(a);
 						ufree(b);
+						intr_expect(token_none);
+						*ptr = val;
 						break;
 
 					case token_int:
