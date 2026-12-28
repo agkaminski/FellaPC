@@ -552,15 +552,14 @@ static struct for_elem *intr_forFindIter(struct variable *iter)
 static void intr_for(void)
 {
 	struct variable *iter;
-	struct for_elem *f;
+	struct for_elem *f = NULL;
 	real limit, step;
 
 	real_setOne(&step);
 
 	iter = intr_getTokVar();
-	if (intr_forFindIter(iter) != NULL) {
-		intr_die(-EINVAL);
-	}
+	f = intr_forFindIter(iter);
+	/* Will be reinitialized if found */
 
 	intr_nextToken();
 	intr_expect(token_eq);
@@ -582,12 +581,14 @@ static void intr_for(void)
 		intr_expect(token_none);
 	}
 
-	f = intr_malloc(sizeof(*f));
+	if (f == NULL) {
+		f = intr_malloc(sizeof(*f));
+		list_push(&for_stack, f);
+	}
 	f->line = line_next;
 	f->iter = iter;
 	real_copy(&f->limit, &limit);
 	real_copy(&f->step, &step);
-	list_push(&for_stack, f);
 }
 
 static void intr_next(void)
