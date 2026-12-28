@@ -38,7 +38,7 @@ static size_t cmd_sprintLine(char *buff, const struct line *line)
 
 static void cmd_list(void)
 {
-	char buff[VGA_COLS + 1];
+	char buff[VGA_COLS + 3]; /* line + \n + \0 + space between line number and first token */
 	struct line *curr = line_head;
 
 	while (curr != NULL) {
@@ -118,7 +118,7 @@ static void cmd_addLine(const char *cmd)
 
 static void cmd_save(void)
 {
-	char buff[VGA_COLS + 1];
+	char buff[VGA_COLS + 3]; /* line + \n + \0 + space between line number and first token */
 	struct line *curr = line_head;
 	uint16_t address = 0;
 	size_t len;
@@ -137,7 +137,7 @@ static void cmd_save(void)
 
 static void cmd_load(void)
 {
-	char buff[VGA_COLS + 1];
+	char buff[VGA_COLS + 3]; /* line + \n + \0 + space between line number and first token */
 	uint16_t address = 0;
 	uint8_t pos, start;
 
