@@ -1,7 +1,5 @@
 /* FellaPC Firmaware
  * BASIC interpreter
- * Copyright: Aleksander Kaminski, 2024
- * See LICENSE.md
  */
 
 #include <errno.h>
@@ -124,8 +122,6 @@ static void intr_expect(enum token_type tok)
 
 static int intr_expectInteger(void)
 {
-	uint8_t pos = 0;
-
 	intr_expect(token_real);
 	return real_rtoi(&token_curr->value);
 }
@@ -222,8 +218,8 @@ static void intr_shuntingYard(void)
 			real_copy(&curr->value, &var->val);
 			list_append(&rpn_output, curr);
 		}
-		else if ((curr->type == token_real) |
-				(curr->type == token_fre) |
+		else if ((curr->type == token_real) ||
+				(curr->type == token_fre) ||
 				(curr->type == token_rnd)) {
 			list_append(&rpn_output, curr);
 		}
@@ -319,8 +315,6 @@ static void intr_collapseExp(real *o)
 	uint8_t *ptr;
 
 	intr_shuntingYard();
-
-	/* FIXME: Calculation WIP */
 
 	while (rpn_output != NULL) {
 		struct token *tok = rpn_output;
@@ -599,7 +593,7 @@ static void intr_for(void)
 static void intr_next(void)
 {
 	struct variable *var;
-	struct for_elem *f = for_stack, *prev = NULL;
+	struct for_elem *f = for_stack;
 
 	var = intr_getTokVar();
 

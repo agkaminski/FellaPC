@@ -1,7 +1,5 @@
 /* FellaPC Firmaware
  * VGA
- * Copyright: Aleksander Kaminski, 2024
- * See LICENSE.md
  */
 
 #ifndef VGA_H_

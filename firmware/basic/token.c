@@ -1,7 +1,5 @@
 /* FellaPC Firmaware
  * Tokenizer
- * Copyright: Aleksander Kaminski, 2024
- * See LICENSE.md
  */
 
 #include <stdint.h>

@@ -1,7 +1,5 @@
 /* FellaPC Firmaware
  * Universal two-way list
- * Copyright: Aleksander Kaminski, 2024
- * See LICENSE.md
  */
 
 #ifndef LIST_H_
@@ -29,6 +27,6 @@ void _list_ufree(void **list);
 #define list_push(l, e) _list_push((void **)(l), (void *)(e))
 #define list_append(l, e) _list_append((void **)(l), (void *)(e))
 #define list_pop(l, e) _list_pop((void **)(l), (void *)(e))
-#define list_ufree(l) _list_ufree((void **)(l));
+#define list_ufree(l) _list_ufree((void **)(l))
 
 #endif

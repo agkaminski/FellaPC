@@ -1,5 +1,5 @@
-; FellaPC real numbers
-; A.K. 2024
+; FellaPC Firmware
+; Real numbers asm functions
 
 .export			__real_bcdAdd
 .export			__real_bcdSub

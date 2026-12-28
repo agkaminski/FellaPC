@@ -1,7 +1,5 @@
 /* FellaPC Firmaware
  * I2C EEPROM
- * Copyright: Aleksander Kaminski, 2024
- * See LICENSE.md
  */
 
 #ifndef I2C_H_

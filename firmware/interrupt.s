@@ -1,6 +1,6 @@
-; FellaPC interrupts
+; FellaPC Firmware
+; Interrupts
 ; Some code based on the guide: https://cc65.github.io/doc/customizing.html
-; A.K. 2024
 
 ; ---------------------------------------------------------------------------
 ; interrupt.s

@@ -1,6 +1,6 @@
-; FellaPC cc65 crt0 file
+; FellaPC Firmware
+; cc65 crt0 file
 ; based on the guide: https://cc65.github.io/doc/customizing.html
-; A.K. 2024
 
 ; ---------------------------------------------------------------------------
 ; crt0.s

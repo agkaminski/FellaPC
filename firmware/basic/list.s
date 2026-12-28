@@ -1,5 +1,5 @@
-; FellaPC real numbers
-; A.K. 2024
+; FellaPC Firmare
+; Universal two-way list
 
 .importzp		sp, ptr1, ptr2, ptr3
 .import			__ptrPrologue, __2ptrPrologue, __indPrologue, _ufree

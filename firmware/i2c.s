@@ -1,8 +1,5 @@
-; FellaPC I2C EEPROM driver
-; A.K. 2024
-
-; PB6 SDA
-; PB7 SCL
+; FellaPC Firmware
+; I2C EEPROM driver
 
 .importzp		tmp1, tmp2, ptr1, ptr2, ptr3, sp
 .export			_i2c_read, _i2c_write

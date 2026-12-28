@@ -1,7 +1,5 @@
 /* FellaPC Firmaware
  * Keyboard
- * Copyright: Aleksander Kaminski, 2024
- * See LICENSE.md
  */
 
 #ifndef KEYBOARD_H_

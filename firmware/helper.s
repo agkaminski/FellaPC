@@ -1,5 +1,5 @@
-; FellaPC ASM helper functions
-; A.K. 2024
+; FellaPC Firmware
+; ASM helper functions
 
 .importzp		sp, ptr1, ptr2, ptr3
 

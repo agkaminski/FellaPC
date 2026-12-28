@@ -1,7 +1,5 @@
 /* FellaPC Firmaware
  * BASIC interpreter
- * Copyright: Aleksander Kaminski, 2024
- * See LICENSE.md
  */
 
 #ifndef INTERPRETER_H_

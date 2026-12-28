@@ -1,5 +1,5 @@
-; FellaPC system init
-; A.K. 2024
+; FellaPC Firmware
+; system init
 
 .import		__BSS_RUN__, __BSS_SIZE__
 .import		__DATA_SIZE__

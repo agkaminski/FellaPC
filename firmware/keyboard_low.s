@@ -1,5 +1,5 @@
-; FellaPC low level keyboard scan
-; A.K. 2024
+; FellaPC Firmware
+; Low-level keyboard scan
 
 .import			_keymap_main, _keymap_alt
 .import			_keyboard_keys

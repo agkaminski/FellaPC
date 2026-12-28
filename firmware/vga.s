@@ -1,5 +1,5 @@
-; FellaPC VGA asm
-; A.K. 2024
+; FellaPC Firmware
+; VGA
 
 .export			_vga_resetCursor
 .export			_vga_handleCursor
@@ -171,7 +171,6 @@ scroll:			.res 1, $0
 				JSR _vga_vsync
 				LDA _g_cursor_row
 				JMP _vga_setrow
-
 .endproc
 
 .proc			_vga_putc: near
@@ -185,7 +184,15 @@ scroll:			.res 1, $0
 				CPY #LF
 				BEQ _vga_newLine
 
-				LDA #3
+				CPY #CR
+				BNE @ncr
+
+				JSR _vga_resetCursor
+				LDA #0
+				STA _g_cursor_col
+				RTS
+
+@ncr:			LDA #3
 				AND _g_cursor_col
 				STA tmp1
 				LDA #4

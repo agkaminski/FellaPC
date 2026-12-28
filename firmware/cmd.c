@@ -1,7 +1,5 @@
 /* FellaPC Firmaware
  * Command handling
- * Copyright: Aleksander Kaminski, 2024
- * See LICENSE.md
  */
 
 #include <stdlib.h>
