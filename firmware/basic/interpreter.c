@@ -731,6 +731,7 @@ int8_t intr_line(const char *line)
 	}
 
 	if (tstr->type == token_end) {
+		list_ufree(&tstr);
 		return 1;
 	}
 	else if (tstr->type == token_poke) {
