@@ -110,7 +110,7 @@ static uint8_t tty_handleSpecial(uint8_t mod, uint8_t key)
 		case KEY_BACKSPACE:
 			start = g_cursor_col;
 			if (start != 0) {
-				memmove(line + start - 1, line + start, sizeof(line) - start + 2);
+				memmove(line + start - 1, line + start, sizeof(line) - start);
 				g_cursor_col = start - 1;
 				vga_puts(line + start - 1);
 				vga_set(' ');
