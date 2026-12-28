@@ -88,7 +88,7 @@ static uint8_t tty_handleSpecial(uint8_t mod, uint8_t key)
 			break;
 
 		case KEY_RIGHT:
-			if (line[g_cursor_col] != '\0') {
+			if (line[g_cursor_col] != '\0' && g_cursor_col < VGA_COLS - 1) {
 				++g_cursor_col;
 			}
 			break;
