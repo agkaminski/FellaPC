@@ -86,6 +86,7 @@ int8_t token_tokenize(struct token **tstr, const char *line)
 			}
 
 			if (isstr && (line[pos] != '\"')) {
+				list_ufree(&first);
 				return -EINVAL;
 			}
 		}
