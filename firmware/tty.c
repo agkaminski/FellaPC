@@ -43,6 +43,25 @@ static void tty_set(char c)
 	vga_set(c);
 }
 
+static void tty_insert(char c)
+{
+	uint8_t col = g_cursor_col;
+
+	if (line[col] != '\0' && col < VGA_COLS - 1) {
+		if (line[VGA_COLS - 1] != '\0') {
+			return;
+		}
+		memmove(line + col + 1, line + col, sizeof(line) - col - 2);
+		line[sizeof(line) - 1] = '\0';
+		vga_putLine(line + col);
+	}
+
+	tty_set(c);
+	if (g_cursor_col < (VGA_COLS - 1)) {
+		++g_cursor_col;
+	}
+}
+
 static uint8_t tty_handleSpecial(uint8_t mod, uint8_t key)
 {
 	uint8_t start;
@@ -83,8 +102,7 @@ static uint8_t tty_handleSpecial(uint8_t mod, uint8_t key)
 		case KEY_TAB:
 			diff = 4 - (g_cursor_col & 3);
 			while (diff && (g_cursor_col < VGA_COLS - 1)) {
-				tty_set(' ');
-				++g_cursor_col;
+				tty_insert(' ');
 				--diff;
 			}
 			break;
@@ -106,25 +124,6 @@ static uint8_t tty_handleSpecial(uint8_t mod, uint8_t key)
 	}
 
 	return 1;
-}
-
-static void tty_insert(char c)
-{
-	uint8_t col = g_cursor_col;
-
-	if (line[col] != '\0' && col < VGA_COLS - 1) {
-		if (line[VGA_COLS - 1] != '\0') {
-			return;
-		}
-		memmove(line + col + 1, line + col, sizeof(line) - col - 2);
-		line[sizeof(line) - 1] = '\0';
-		vga_putLine(line + col);
-	}
-
-	tty_set(c);
-	if (g_cursor_col < (VGA_COLS - 1)) {
-		++g_cursor_col;
-	}
 }
 
 int8_t tty_update(char *cmd)
