@@ -3,6 +3,7 @@
 *.map
 *.bin
 *.asm
+*.d
 *backups
 fp-info-cache
 *.kicad_prl
