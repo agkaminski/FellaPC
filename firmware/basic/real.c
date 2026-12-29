@@ -184,6 +184,12 @@ const char *real_ator(const char *buff, real *r)
 		if ((buff[pos] == '-') || (buff[pos] == '+')) {
 			++pos;
 		}
+		if (!isdigit(buff[pos])) {
+			/* Whoops! This 'E' wasn't an exponent
+			 * e should = 0, so just spit out the 'E' */
+			--pos;
+		}
+
 		while (isdigit(buff[pos])) {
 			++pos;
 		}
