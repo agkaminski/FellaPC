@@ -467,6 +467,7 @@ static void intr_var(void)
 {
 	struct variable *var;
 
+	intr_assertNotNull(token_curr);
 	token_curr = token_curr->prev;
 
 	var = intr_getTokVar();
