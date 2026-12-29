@@ -181,7 +181,7 @@ const char *real_ator(const char *buff, real *r)
 			return NULL;
 		}
 		r->e = e;
-		if (buff[pos] == '-') {
+		if ((buff[pos] == '-') || (buff[pos] == '+')) {
 			++pos;
 		}
 		while (isdigit(buff[pos])) {
