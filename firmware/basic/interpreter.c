@@ -570,6 +570,10 @@ static void intr_for(void)
 	struct for_elem *f = NULL;
 	real limit, step;
 
+	if (interactive) {
+		intr_die(-EACCES);
+	}
+
 	real_setOne(&step);
 
 	iter = intr_getTokVar();
@@ -611,6 +615,10 @@ static void intr_next(void)
 	struct variable *var;
 	struct for_elem *f = for_stack;
 
+	if (interactive) {
+		intr_die(-EACCES);
+	}
+
 	var = intr_getTokVar();
 
 	intr_nextToken();
@@ -634,6 +642,10 @@ static void intr_next(void)
 
 static void intr_goto(void)
 {
+	if (interactive) {
+		intr_die(-EACCES);
+	}
+
 	intr_jump(intr_expectInteger());
 
 	intr_nextToken();
@@ -644,6 +656,10 @@ static void intr_if(void)
 {
 	int8_t condition;
 	real c;
+
+	if (interactive) {
+		intr_die(-EACCES);
+	}
 
 	intr_collapseExp(&c);
 	condition = !real_isZero(&c);
@@ -674,6 +690,10 @@ static void intr_gosub(void)
 {
 	struct gosub_elem *new;
 
+	if (interactive) {
+		intr_die(-EACCES);
+	}
+
 	intr_jump(intr_expectInteger());
 
 	new = intr_malloc(sizeof(*new));
@@ -688,6 +708,10 @@ static void intr_gosub(void)
 static void intr_return(void)
 {
 	struct gosub_elem *elem = gosub_stack;
+
+	if (interactive) {
+		intr_die(-EACCES);
+	}
 
 	intr_expect(token_none);
 
