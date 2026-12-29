@@ -642,14 +642,18 @@ static void intr_next(void)
 
 static void intr_goto(void)
 {
+	int line;
+
 	if (interactive) {
 		intr_die(-EACCES);
 	}
 
-	intr_jump(intr_expectInteger());
+	line = intr_expectInteger();
 
 	intr_nextToken();
 	intr_expect(token_none);
+
+	intr_jump(line);
 }
 
 static void intr_if(void)
@@ -689,20 +693,23 @@ static void intr_if(void)
 static void intr_gosub(void)
 {
 	struct gosub_elem *new;
+	int line;
 
 	if (interactive) {
 		intr_die(-EACCES);
 	}
 
-	intr_jump(intr_expectInteger());
+	line = intr_expectInteger();
+
+	intr_nextToken();
+	intr_expect(token_none);
 
 	new = intr_malloc(sizeof(*new));
 	new->line = line_next;
 
 	list_push(&gosub_stack, new);
 
-	intr_nextToken();
-	intr_expect(token_none);
+	intr_jump(line);
 }
 
 static void intr_return(void)
