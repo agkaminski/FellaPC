@@ -820,6 +820,10 @@ void intr_run(struct line *start)
 			while ((curr != NULL) && (curr->number != jump.line)) {
 				curr = curr->next;
 			}
+
+			if (curr == NULL) {
+				intr_die(-EINVAL);
+			}
 		}
 	}
 
