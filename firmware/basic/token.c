@@ -59,6 +59,10 @@ int8_t token_tokenize(struct token **tstr, const char *line)
 			++pos;
 		}
 
+		if (line[pos] == '\0') {
+			break;
+		}
+
 		start = pos;
 
 		isreal = (isdigit(line[pos])) || (line[pos] == '.');
@@ -157,6 +161,10 @@ int8_t token_tokenize(struct token **tstr, const char *line)
 		}
 
 		prev = curr;
+	}
+
+	if (first == NULL) {
+		return -EINVAL;
 	}
 
 	*tstr = first;
