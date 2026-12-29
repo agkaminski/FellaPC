@@ -116,7 +116,7 @@ int8_t token_tokenize(struct token **tstr, const char *line)
 
 			pos = ret - line;
 		}
-		else if (start != pos) {
+		else if (isstr || (start != pos)) {
 			uint8_t tpos = 0;
 
 			memcpy(curr->str, line + start, pos - start);
