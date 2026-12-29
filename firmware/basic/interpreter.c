@@ -210,7 +210,7 @@ static void intr_shuntingYard(void)
 
 		curr = token_curr;
 		intr_nextToken();
-		list_pop(NULL, curr); /* NULL's ok, never first element */
+		list_pop(NULL, curr);
 
 		if (curr->type == token_var) {
 			struct variable *var = intr_getVar(curr->str, 0);
@@ -742,9 +742,9 @@ int8_t intr_line(const char *line)
 	else {
 		token_curr = tstr->next;
 		entry[tstr->type]();
+		list_ufree(&tstr);
 	}
 
-	list_ufree(&tstr);
 	return 0;
 }
 
