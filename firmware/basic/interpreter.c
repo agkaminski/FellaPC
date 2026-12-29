@@ -778,6 +778,8 @@ int8_t intr_line(const char *line)
 	}
 
 	if (tstr->type == token_end) {
+		token_curr = tstr->next;
+		intr_expect(token_none);
 		list_ufree(&tstr);
 		return 1;
 	}
