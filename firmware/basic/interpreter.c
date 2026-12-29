@@ -104,7 +104,9 @@ static void intr_assertNotNull(void *ptr)
 static void *intr_malloc(uint8_t size)
 {
 	void *ret = umalloc(size);
-	intr_assertNotNull(ret);
+	if (ret == NULL) {
+		intr_die(-ENOMEM);
+	}
 	return ret;
 }
 
