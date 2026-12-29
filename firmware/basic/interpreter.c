@@ -453,8 +453,13 @@ static void intr_collapseExp(real *o)
 	}
 
 	if (o != NULL) {
+		if (rpn_stack == NULL) {
+			intr_die(-EINVAL);
+		}
+
 		real_copy(o, &rpn_stack->value);
 	}
+
 	list_ufree(&rpn_stack);
 }
 
