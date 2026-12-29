@@ -164,6 +164,11 @@ static uint8_t intr_opPrecedence(enum token_type type)
 		case token_negative:
 			return 100;
 
+		case token_abs:
+		case token_int:
+		case token_peek:
+			return 5;
+
 		case token_mul:
 		case token_div:
 			return 4;
