@@ -44,7 +44,9 @@ static const struct {
 
 int8_t token_isValue(enum token_type type)
 {
-	return ((type == token_var) || (type == token_real));
+	return (type == token_var) || (type == token_real) ||
+		(type == token_rpara) || (type == token_fre) ||
+		(type == token_rnd);
 }
 
 int8_t token_tokenize(struct token **tstr, const char *line)
