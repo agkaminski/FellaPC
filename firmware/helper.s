@@ -3,6 +3,8 @@
 
 .importzp		sp, ptr1, ptr2, ptr3
 
+.import			incsp2
+
 .export			__ptrPrologue, __2ptrPrologue, __indPrologue
 
 ; f(*arg) -> ptr1 = arg
@@ -25,11 +27,11 @@
 
 				LDA (sp), Y
 				STA ptr2
-				INC sp
+				INY
 				LDA (sp), Y
 				STA ptr2 + 1
-				INC sp
-				RTS
+				DEY
+				JMP incsp2
 
 .endproc
 

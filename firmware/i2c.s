@@ -2,6 +2,7 @@
 ; I2C EEPROM driver
 
 .importzp		tmp1, tmp2, ptr1, ptr2, ptr3, sp
+.import			incsp4
 .export			_i2c_read, _i2c_write
 
 .define			ORB  $7000
@@ -210,18 +211,16 @@
 				LDY #0
 				LDA (sp), Y
 				STA data
-				INC sp
+				INY
 				LDA (sp), Y
 				STA data + 1
-				INC sp
+				INY
 				LDA (sp), Y
 				STA addr
-				INC sp
+				INY
 				LDA (sp), Y
 				STA addr + 1
-				INC sp
-
-				RTS
+				JMP incsp4
 
 .endproc
 
