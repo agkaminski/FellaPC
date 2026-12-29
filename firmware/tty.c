@@ -29,7 +29,7 @@ static char tty_key2ascii(uint8_t mod, uint8_t key)
 
 	if (key >= 4) {
 		key -= 4;
-		if (key <= sizeof(lower)) {
+		if (key < sizeof(lower)) {
 			ret = shift ? upper[key] : lower[key];
 		}
 	}
