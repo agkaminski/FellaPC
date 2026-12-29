@@ -24,6 +24,7 @@ static int line_next;
 static struct {
 	int line;
 	int8_t jump;
+	int8_t isReturn; /* Special case: GOSUB being the last instruction */
 } jump;
 
 struct gosub_elem {
@@ -92,6 +93,7 @@ static void intr_jump(int line)
 {
 	jump.line = line;
 	jump.jump = 1;
+	jump.isReturn = 0;
 }
 
 static void intr_assertNotNull(void *ptr)
@@ -733,6 +735,7 @@ static void intr_return(void)
 	intr_assertNotNull(elem);
 
 	intr_jump(elem->line);
+	jump.isReturn = 1;
 
 	gosub_stack = elem->next;
 	ufree(elem);
@@ -831,7 +834,7 @@ void intr_run(struct line *start)
 				curr = curr->next;
 			}
 
-			if (curr == NULL) {
+			if (!jump.isReturn && (curr == NULL)) {
 				intr_die(-EINVAL);
 			}
 		}
