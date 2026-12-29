@@ -658,8 +658,9 @@ static void intr_goto(void)
 
 static void intr_if(void)
 {
-	int8_t condition;
+	int8_t condition, alt = 0;
 	real c;
+	int yline, nline;
 
 	if (interactive) {
 		intr_die(-EACCES);
@@ -672,21 +673,26 @@ static void intr_if(void)
 
 	intr_nextToken();
 
-	if (condition) {
-		intr_jump(intr_expectInteger());
-		return;
-	}
+	yline = intr_expectInteger();
 
 	intr_nextToken();
 	if (token_curr != NULL) {
+		alt = 1;
 		intr_expect(token_else);
 
 		intr_nextToken();
 
-		intr_jump(intr_expectInteger());
+		nline = intr_expectInteger();
 
 		intr_nextToken();
 		intr_expect(token_none);
+	}
+
+	if (condition) {
+		intr_jump(yline);
+	}
+	else if (alt) {
+		intr_jump(nline);
 	}
 }
 
